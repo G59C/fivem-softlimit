@@ -25,4 +25,10 @@ driver = 3
 assert(step() == 150)
 commands.limit(0,{'0'})
 assert(message:find('Use'))
+-- Cancelling while still driving releases the throttle.
+driver = 1
+commands.limit(0,{'30'})
+commands.limit(0,{'off'})
+blocked = false
+assert(step() == 150 and not blocked)
 print('Passed fivem-softlimit')
